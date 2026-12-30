@@ -6,6 +6,16 @@ Every audit outputs a **styled, multi-sheet Excel (`.xlsx`) Issue Report** with 
 
 ---
 
+## Ready-to-Use Team Prompt (Paste into Claude Code, Codex, or Antigravity)
+
+Team writers pre-configured in `configuration/TEAM_CONFIG.json`: **`Mansi`**, **`Ashisha`**, **`Sneha`**, **`Priya`**.
+
+```text
+Clone (or pull) https://github.com/kunalsontakke9850/educational-content-qc, run its installer (install.ps1 on Windows or install.sh on macOS/Linux) so all 6 skills are installed, verify them with `python scripts/verify_skills.py`, ensure `openpyxl` is installed, and load AGENTS.md, configuration/TEAM_CONFIG.json (writers: Mansi, Ashisha, Sneha, Priya), and the project guidelines in projects/default-dtp/guidelines/. Then stop asking extra setup questions and simply ask me to share the file I want checked (confirming Workflow A (Writer Script QC) or Workflow B (Interactivity Generation & QC), and whether to audit all 4 writers or one specific writer). Once I give you the file, run `scripts/precheck_excel.py` (for Excel files) plus a full line-by-line/row-by-row QC audit using all 6 skills, verify every row and column reference, and deliver one styled Excel (.xlsx) report of all issues found using `scripts/generate_qc_excel.py`.
+```
+
+---
+
 ## Two Clear Workflows
 
 Whenever you share a file, the AI asks **one short question** (unless you already specify it):

@@ -1,0 +1,21 @@
+{
+  "team_name": "Educational Content QC Team",
+  "confirmed_writers": [
+    "Mansi",
+    "Ashisha",
+    "Sneha",
+    "Priya"
+  ],
+  "default_workflow_prompt": "Please share the file you want me to check, confirm whether it is for Workflow A (Writer Script QC) or Workflow B (Interactivity Generation & QC), and (if multi-writer Excel) whether to check all 4 writers (Mansi, Ashisha, Sneha, Priya) or a specific writer.",
+  "output_formats": {
+    "primary": "xlsx",
+    "optional": ["docx"],
+    "generator": "scripts/generate_qc_excel.py"
+  },
+  "active_project": "default-dtp",
+  "project_guidelines": {
+    "workflow_a": "projects/default-dtp/guidelines/PROJECT_SCRIPT_GUIDELINES.md",
+    "workflow_b": "projects/default-dtp/guidelines/PROJECT_INTERACTIVITY_GUIDELINES.md"
+  },
+  "house_style_rules_enabled": true
+}

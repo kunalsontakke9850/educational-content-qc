@@ -18,20 +18,21 @@ Then verify with `python scripts/verify_skills.py`, and proceed straight to **St
 
 Keep user interaction **minimal**. Do **not** ask long questionnaires or repeat questions already answered.
 
-### Step 1 — Ask ONLY the Workflow (if not already stated)
-If the user provides a file (or starts a QC run) without naming the workflow, ask **one short question**:
+### Step 1 — Ask ONLY for the File & Workflow (if not already provided)
+Do **not** ask a long setup questionnaire. Ask **one short prompt**:
 
-> Which workflow is this file for?
+> Please share the file you want me to check, and confirm:
 > 1. **Workflow A (Writer Script QC)** — script / storyboard review
 > 2. **Workflow B (Interactivity Generation & QC)** — question bank / MCQ / interactivity audit or generation
+> *(For multi-writer Excel files, let me know if I should check all 4 team writers — **Mansi, Ashisha, Sneha, Priya** — or a specific writer.)*
 
-If the user already named Workflow A/B or it is unmistakably clear from the request, skip Step 1 and proceed immediately.
+If the user already provided the file and workflow, skip Step 1 and start auditing immediately.
 
 ### Step 2 — Run Silent Preflight
-1. Read `configuration/SETUP_STATUS.json` and `configuration/GUIDELINE_HIERARCHY.md`.
-2. Load the matching standard:
-   - For **Workflow A (Writer Script QC):** `global-standards/GLOBAL_SCRIPT_STANDARDS.md` + project `guidelines/PROJECT_SCRIPT_GUIDELINES.md` (if present).
-   - For **Workflow B (Interactivity Generation & QC):** `global-standards/GLOBAL_INTERACTIVITY_STANDARDS.md` + project `guidelines/PROJECT_INTERACTIVITY_GUIDELINES.md` (if present).
+1. Read `configuration/SETUP_STATUS.json`, `configuration/TEAM_CONFIG.json`, and `configuration/GUIDELINE_HIERARCHY.md`.
+2. Load the matching standards:
+   - For **Workflow A (Writer Script QC):** `global-standards/GLOBAL_SCRIPT_STANDARDS.md` + `projects/default-dtp/guidelines/PROJECT_SCRIPT_GUIDELINES.md`.
+   - For **Workflow B (Interactivity Generation & QC):** `global-standards/GLOBAL_INTERACTIVITY_STANDARDS.md` + `projects/default-dtp/guidelines/PROJECT_INTERACTIVITY_GUIDELINES.md`.
 3. Load the relevant advisory skills from `.agents/skills/` (never modify them; they remain subordinate to approved global/project standards):
    - `content-editing` (tone, clarity, accuracy gaps `[VERIFY]`, structure)
    - `assessment-design` (Bloom's level, plausible distractors, feedback, no giveaways)
@@ -44,8 +45,13 @@ If the user already named Workflow A/B or it is unmistakably clear from the requ
 ### Step 3 — Audit Thoroughly & Empirically
 - Never fabricate rules, quotes, UI labels, transcript facts, or row numbers.
 - Separate **verified facts**, **assumptions**, and **unverifiable checks** (mark missing video/transcript/live-UI claims as `[VERIFY]`).
-- For Excel workbooks, inspect **all** sheets, merged cells, comments (including threaded XML comments), and trailing columns before reporting.
-- Ask a follow-up question **only** if a blocker genuinely prevents progress (e.g., missing transcript for generation, or selecting specific writers in a multi-writer workbook when requested).
+- For **Workflow B Excel workbooks**, run the automated mechanical pre-check first:
+  ```bash
+  python scripts/precheck_excel.py --input <workbook.xlsx> --writers "Mansi,Ashisha,Sneha,Priya" --output precheck.json
+  ```
+  Then inspect **all** sheets, merged cells, comments (including threaded XML comments), trailing columns, Marathi/Hindi parity, technical/UI accuracy, scenario-to-question consistency, duplicates, and answer keys manually/semantically before merging everything into one numbered JSON report.
+- Team writers configured in `configuration/TEAM_CONFIG.json`: **`Mansi`**, **`Ashisha`**, **`Sneha`**, **`Priya`**. Flag any other writer names or blank/placeholder values separately.
+- Ask a follow-up question **only** if a blocker genuinely prevents progress.
 
 ### Step 4 — Generate the Styled Excel (`.xlsx`) Issue Report (MANDATORY)
 After scanning the supplied file(s), **always create a formatted Excel (`.xlsx`) report** of **every issue found** using the bundled generator:
