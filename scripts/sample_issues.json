@@ -1,0 +1,109 @@
+{
+  "metadata": {
+    "title": "Sample Educational Content QC Report (Synthetic Demo)",
+    "project": "example-project",
+    "workflow": "Workflow B (Interactivity Generation & QC)",
+    "source_file": "sample_question_bank.xlsx (synthetic)",
+    "standards": "GLOBAL_INTERACTIVITY_STANDARDS.md + advisory MIT skills",
+    "date": "2026-12-30",
+    "scope": "Synthetic demo dataset verifying scripts/generate_qc_excel.py — contains no real client or employee data."
+  },
+  "issues": [
+    {
+      "id": 1,
+      "file_or_sheet": "Interactivity Questions",
+      "row_or_line": "Row 12",
+      "column_or_anchor": "G12, H12",
+      "owner": "Sample Writer A",
+      "workflow": "Workflow B (Interactivity Generation & QC)",
+      "severity": "Critical",
+      "category": "Scenario mismatch",
+      "description": "Question stem references a library brochure while scenario describes a bakery menu.",
+      "rule_basis": "GI-KC-12; content-editing",
+      "recommended_fix": "Align scenario and question stem to one consistent context.",
+      "verification_status": "Verified",
+      "qc_status": "Open"
+    },
+    {
+      "id": 2,
+      "file_or_sheet": "Interactivity Questions",
+      "row_or_line": "Row 18",
+      "column_or_anchor": "G18",
+      "owner": "Sample Writer B",
+      "workflow": "Workflow B (Interactivity Generation & QC)",
+      "severity": "High",
+      "category": "Step sequence error",
+      "description": "Step 3 clicks Save before entering the required file name.",
+      "rule_basis": "GI-KC-17; content-editing",
+      "recommended_fix": "Insert the file-name entry step before Save. [VERIFY: live UI dialog]",
+      "verification_status": "Unverifiable UI",
+      "qc_status": "Open"
+    },
+    {
+      "id": 3,
+      "file_or_sheet": "Interactivity Questions",
+      "row_or_line": "Row 24",
+      "column_or_anchor": "G24",
+      "owner": "Sample Writer A",
+      "workflow": "Workflow B (Interactivity Generation & QC)",
+      "severity": "Medium",
+      "category": "Arrow notation",
+      "description": "Uses '->' instead of '>' for step-based options.",
+      "rule_basis": "GI-KC-11",
+      "recommended_fix": "Replace '->' with '>'.",
+      "verification_status": "Verified",
+      "qc_status": "Open"
+    },
+    {
+      "id": 4,
+      "file_or_sheet": "Interactivity Questions",
+      "row_or_line": "Row 31",
+      "column_or_anchor": "H31",
+      "owner": "Sample Writer B",
+      "workflow": "Workflow B (Interactivity Generation & QC)",
+      "severity": "Low",
+      "category": "Punctuation",
+      "description": "Missing final period at the end of the scenario paragraph.",
+      "rule_basis": "GI-KC-22",
+      "recommended_fix": "Add trailing period.",
+      "verification_status": "Verified",
+      "qc_status": "Open"
+    }
+  ],
+  "checklist": [
+    {
+      "rule_id": "GI-KC-11",
+      "source": "GLOBAL_INTERACTIVITY_STANDARDS.md",
+      "requirement": "Use '>' symbol to define sequential steps in options.",
+      "status": "Failed",
+      "notes": "See Issue #3 (Row 24)."
+    },
+    {
+      "rule_id": "GI-KC-15",
+      "source": "GLOBAL_INTERACTIVITY_STANDARDS.md",
+      "requirement": "True/False items must not exceed 7% of the total bank.",
+      "status": "Passed",
+      "notes": "0% in synthetic sample."
+    },
+    {
+      "rule_id": "GI-KC-17",
+      "source": "GLOBAL_INTERACTIVITY_STANDARDS.md",
+      "requirement": "All KCs grounded in taught content and technically accurate.",
+      "status": "Unverifiable",
+      "notes": "No video transcript supplied; verify live UI step in Issue #2."
+    },
+    {
+      "rule_id": "GI-KC-03",
+      "source": "GLOBAL_INTERACTIVITY_STANDARDS.md",
+      "requirement": "20 image-based items per 100 questions.",
+      "status": "Not applicable",
+      "notes": "Synthetic 4-item demo (AMBIG-KC-02)."
+    }
+  ],
+  "notes": [
+    {
+      "topic": "Synthetic Demo",
+      "details": "All entries above are synthetic examples solely for testing scripts/generate_qc_excel.py."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "2.0",
+  "framework": "educational-content-qc",
+  "status": "READY",
+  "production_execution_allowed": true,
+  "last_verified": "2026-12-30",
+  "supported_agents": [
+    "claude-code",
+    "codex",
+    "antigravity"
+  ],
+  "workflows": {
+    "A": {
+      "name": "Workflow A (Writer Script QC)",
+      "global_standard": "global-standards/GLOBAL_SCRIPT_STANDARDS.md",
+      "project_template": "templates/PROJECT_SCRIPT_GUIDELINES_TEMPLATE.md"
+    },
+    "B": {
+      "name": "Workflow B (Interactivity Generation & QC)",
+      "global_standard": "global-standards/GLOBAL_INTERACTIVITY_STANDARDS.md",
+      "project_template": "templates/PROJECT_INTERACTIVITY_GUIDELINES_TEMPLATE.md"
+    }
+  },
+  "baseline_skills_count": 6,
+  "baseline_skills_license": "MIT",
+  "excel_report_generator": "scripts/generate_qc_excel.py",
+  "skill_verifier": "scripts/verify_skills.py",
+  "notes": "Public sanitized release. No proprietary client data, employee reports, private URLs, or original internal .docx source files are included."
+}

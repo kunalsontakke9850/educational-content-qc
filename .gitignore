@@ -1,0 +1,41 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+~$*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Temporary & scratch files
+tmp/
+*.tmp
+*.log
+
+# Private client inputs / outputs (never commit confidential data!)
+projects/*/script-qc/inputs/*
+!projects/*/script-qc/inputs/.gitkeep
+projects/*/script-qc/outputs/*
+!projects/*/script-qc/outputs/.gitkeep
+projects/*/interactivity/inputs/*
+!projects/*/interactivity/inputs/.gitkeep
+projects/*/interactivity/outputs/*
+!projects/*/interactivity/outputs/.gitkeep
+global-standards/sources/*
+!global-standards/sources/.gitkeep
+*.xlsx
+*.docx
+*.pdf
+*.mp4
+*.mov
+*.zip
+!scripts/*.json
+
+# Local environment secrets
+.env
+.env.*
